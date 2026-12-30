@@ -39,9 +39,24 @@ function playDemo() {
 }
 </script>
 </main><script>
-fetch('/api/dramas').then(r=>r.json()).then(items=>{
- const list=document.getElementById('list');
- list.innerHTML=items.length?'':'<p class="muted">Your library is empty. Add your first original drama when the backend is configured.</p>';
- items.forEach(d=>{const el=document.createElement('article');el.className='card';const h=document.createElement('h3');h.textContent=d.title;const p=document.createElement('p');p.className='muted';p.textContent=d.description||d.genre;el.append(h,p);list.append(el)});
-}).catch(()=>document.getElementById('list').textContent='Could not connect to the MiniDrama server.');
+const dramas = [
+  {title:"The Lost Crown",description:"A young explorer discovers a mysterious kingdom."},
+  {title:"Secret of the Heart",description:"Two friends uncover an unexpected secret."},
+  {title:"The Final Promise",description:"A family faces a life-changing decision."}
+];
+
+const list = document.getElementById('list');
+list.innerHTML = '';
+
+dramas.forEach(d => {
+  const el = document.createElement('article');
+  el.className = 'card';
+  const h = document.createElement('h3');
+  h.textContent = d.title;
+  const p = document.createElement('p');
+  p.className = 'muted';
+  p.textContent = d.description;
+  el.append(h,p);
+  list.append(el);
+});
 </script></body></html>
