@@ -40,10 +40,23 @@ function playDemo() {
 </script>
 </main><script>
 
+
 const dramas = [
-  {title:"The Lost Crown",description:"A young explorer discovers a mysterious kingdom."},
-  {title:"Secret of the Heart",description:"Two friends uncover an unexpected secret."},
-  {title:"The Final Promise",description:"A family faces a life-changing decision."}
+  {
+    title: "The Lost Crown",
+    description: "A young explorer discovers a mysterious kingdom.",
+    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+  },
+  {
+    title: "Secret of the Heart",
+    description: "Two friends uncover an unexpected secret.",
+    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+  },
+  {
+    title: "The Final Promise",
+    description: "A family faces a life-changing decision.",
+    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+  }
 ];
 
 const list = document.getElementById('list');
@@ -60,24 +73,37 @@ dramas.forEach(d => {
   p.className = 'muted';
   p.textContent = d.description;
 
-  const button = document.createElement('button');
-  button.textContent = '▶ Play Episode';
+  const episodeList = document.createElement('div');
 
-  const video = document.createElement('video');
-  video.controls = true;
-  video.playsInline = true;
-  video.width = 300;
-  video.style.display = 'none';
-  video.style.maxWidth = '100%';
-  video.src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+  d.episodes.forEach((episode, index) => {
+    const button = document.createElement('button');
+    button.textContent = '▶ ' + episode;
+    button.style.margin = '5px';
 
-  button.addEventListener('click', () => {
-    video.style.display = 'block';
-    video.play();
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.style.display = 'none';
+    video.style.maxWidth = '100%';
+    video.width = 300;
+    video.src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#list video').forEach(v => {
+        v.pause();
+        v.style.display = 'none';
+      });
+
+      video.style.display = 'block';
+      video.play();
+    });
+
+    episodeList.append(button, video);
   });
 
-  el.append(h, p, button, video);
+  el.append(h, p, episodeList);
   list.append(el);
 });
+
 
 </script></body></html>
