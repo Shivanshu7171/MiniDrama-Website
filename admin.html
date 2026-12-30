@@ -1,1 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101018">
+  <title>MiniDrama — Admin Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101018;--panel:#191925;--panel2:#222233;--text:#f5f4fb;--muted:#aaa8bd;--accent:#a78bfa;--danger:#fb7185;--line:#343347}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);background:#151522;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header h1{font-size:22px;margin:0}header span{color:var(--accent)}main{max-width:1050px;margin:24px auto;padding:0 16px}
+    .notice{background:#29233b;border:1px solid #51416e;border-radius:12px;padding:13px 15px;color:#e9ddff;margin-bottom:20px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab,button{border:0;border-radius:9px;padding:10px 14px;background:var(--panel2);color:var(--text);font-weight:650;cursor:pointer}
+    .tab.active,button.primary{background:var(--accent);color:#171323}.danger{background:#512633;color:#ffdce3}.small{padding:7px 10px;font-size:13px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+    h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
+    label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
+    input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#11111b;color:var(--text);font:inherit}
+    textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted)}.hidden{display:none!important}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.stat strong{display:block;font-size:25px}
+    .drama{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#151522}.drama-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .episode{border-top:1px solid var(--line);padding:10px 0;margin-top:10px}.episode:first-of-type{margin-top:12px}
+    .empty{padding:25px;text-align:center;color:var(--muted)}.status{min-height:22px;color:#c4b5fd;margin-top:8px}
+    footer{max-width:1050px;margin:28px auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+    @media(max-width:650px){.grid,.stats{grid-template-columns:1fr}header{padding:18px}main{margin-top:16px}.drama-top{display:block}}
+  </style>
+</head>
+<body>
+<header>
+  <h1><span>MiniDrama</span> Admin</h1>
+  <span class="muted">Dashboard demo</span>
+</header>
+<main>
+  <div class="notice"><strong>Demo only:</strong> This page saves catalogue data in this browser on this device. It has no secure administrator authentication and does not upload videos or sync data to other devices. Do not enter passwords or private information here.</div>
+
+  <section id="dashboard">
+    <div class="stats">
+      <div class="stat"><span class="muted">Dramas</span><strong id="dramaCount">0</strong></div>
+      <div class="stat"><span class="muted">Episodes</span><strong id="episodeCount">0</strong></div>
+      <div class="stat"><span class="muted">Storage</span><strong>Device</strong></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="library">Content library</button>
+      <button class="tab" data-view="add">Add drama</button>
+    </nav>
+
+    <section id="libraryView" class="panel">
+      <h2>Content library</h2>
+      <p class="muted">Dramas saved in this browser appear here.</p>
+      <div id="dramaList"></div>
+    </section>
+
+    <section id="addView" class="panel hidden">
+      <h2 id="formTitle">Add a drama</h2>
+      <form id="dramaForm">
+        <input type="hidden" id="editId">
+        <div class="grid">
+          <div><label for="title">Drama title *</label><input id="title" maxlength="80" required placeholder="e.g. The Lost Crown"></div>
+          <div><label for="category">Category</label><select id="category"><option>Drama</option><option>Mystery</option><option>Romance</option><option>Comedy</option><option>Adventure</option></select></div>
+        </div>
+        <label for="description">Description</label><textarea id="description" maxlength="500" placeholder="Write a short description"></textarea>
+        <label for="poster">Poster image URL (optional)</label><input id="poster" type="url" placeholder="https://example.com/poster.jpg">
+        <div class="actions"><button class="primary" type="submit">Save drama</button><button type="button" id="cancelEdit">Cancel</button></div>
+        <div class="status" id="formStatus" aria-live="polite"></div>
+      </form>
+      <p class="muted">Add episode links after saving a drama. Use only videos you own or have permission to distribute.</p>
+    </section>
+  </section>
+</main>
+<footer>MiniDrama Admin demo · Catalogue data stays in this browser's local storage. Clearing browser data may remove it.</footer>
+
+<script>
+(() => {
+  const KEY = 'minidrama_admin_catalogue_v1';
+  const $ = id => document.getElementById(id);
+  let dramas = load();
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
+  }
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(dramas));
+      return true;
+    } catch {
+      alert('Could not save data. Device browser storage may be full or disabled.');
+      return false;
+    }
+  }
+  function safeText(value) {
+    return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function validHttpUrl(value) {
+    if (!value) return true;
+    try { const u = new URL(value); return u.protocol === 'https:' || u.protocol === 'http:'; }
+    catch { return false; }
+  }
+  function render() {
+    $('dramaCount').textContent = dramas.length;
+    $('episodeCount').textContent = dramas.reduce((n,d) => n + (d.episodes || []).length, 0);
+    const list = $('dramaList');
+    if (!dramas.length) {
+      list.innerHTML = '<div class="empty">No dramas yet. Choose “Add drama” to create your first entry.</div>';
+      return;
+    }
+    list.innerHTML = dramas.map(d => `
+      <article class="drama">
+        <div class="drama-top">
+          <div><h3>${safeText(d.title)}</h3><div class="muted">${safeText(d.category)} · ${(d.episodes || []).length} episode(s)</div>
+          <p>${safeText(d.description)}</p></div>
+          <div class="actions">
+            <button class="small" data-edit="${safeText(d.id)}">Edit</button>
+            <button class="small danger" data-delete="${safeText(d.id)}">Delete</button>
+          </div>
+        </div>
+        <div class="actions"><button class="small primary" data-add-episode="${safeText(d.id)}">Add episode</button></div>
+        ${(d.episodes || []).map((e,i) => `<div class="episode"><strong>${safeText(e.title)}</strong><div class="muted">${safeText(e.url)}</div><div class="actions"><button class="small danger" data-delete-episode="${safeText(d.id)}" data-index="${i}">Remove episode</button></div></div>`).join('')}
+      </article>`).join('');
+  }
+  function showView(view) {
+    $('libraryView').classList.toggle('hidden', view !== 'library');
+    $('addView').classList.toggle('hidden', view !== 'add');
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  }
+  function resetForm() {
+    $('dramaForm').reset(); $('editId').value = ''; $('formTitle').textContent = 'Add a drama'; $('formStatus').textContent = '';
+  }
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+  $('cancelEdit').addEventListener('click', () => { resetForm(); showView('library'); });
+
+  $('dramaForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const title = $('title').value.trim();
+    const poster = $('poster').value.trim();
+    if (!title) return;
+    if (!validHttpUrl(poster)) { $('formStatus').textContent = 'Please enter a valid HTTP or HTTPS poster URL.'; return; }
+    const id = $('editId').value;
+    if (id) {
+      const d = dramas.find(x => x.id === id);
+      if (d) Object.assign(d, {title, category:$('category').value, description:$('description').value.trim(), poster});
+    } else {
+      dramas.push({id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), title, category:$('category').value, description:$('description').value.trim(), poster, episodes:[]});
+    }
+    if (persist()) { resetForm(); render(); showView('library'); }
+  });
+
+  $('dramaList').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const id = button.dataset.edit || button.dataset.delete || button.dataset.addEpisode || button.dataset.deleteEpisode;
+    const drama = dramas.find(d => d.id === id);
+    if (!drama) return;
+    if (button.dataset.edit) {
+      $('editId').value = drama.id; $('title').value = drama.title; $('category').value = drama.category;
+      $('description').value = drama.description || ''; $('poster').value = drama.poster || '';
+      $('formTitle').textContent = 'Edit drama'; showView('add');
+    } else if (button.dataset.delete) {
+      if (confirm(`Delete "${drama.title}" and its episode entries?`)) { dramas = dramas.filter(d => d.id !== id); persist(); render(); }
+    } else if (button.dataset.addEpisode) {
+      const title = prompt('Episode title:');
+      if (title === null || !title.trim()) return;
+      const url = prompt('HTTPS video URL (only content you have permission to use):');
+      if (url === null || !url.trim()) return;
+      if (!validHttpUrl(url.trim()) || !url.trim().startsWith('https://')) { alert('Please use a valid HTTPS video URL.'); return; }
+      drama.episodes = drama.episodes || [];
+      drama.episodes.push({title:title.trim().slice(0,100), url:url.trim()});
+      persist(); render();
+    } else if (button.dataset.deleteEpisode) {
+      const index = Number(button.dataset.index);
+      if (Number.isInteger(index) && confirm('Remove this episode entry?')) { drama.episodes.splice(index,1); persist(); render(); }
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
 
