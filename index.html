@@ -39,6 +39,7 @@ function playDemo() {
 }
 </script>
 </main><script>
+
 const dramas = [
   {title:"The Lost Crown",description:"A young explorer discovers a mysterious kingdom."},
   {title:"Secret of the Heart",description:"Two friends uncover an unexpected secret."},
@@ -51,12 +52,32 @@ list.innerHTML = '';
 dramas.forEach(d => {
   const el = document.createElement('article');
   el.className = 'card';
+
   const h = document.createElement('h3');
   h.textContent = d.title;
+
   const p = document.createElement('p');
   p.className = 'muted';
   p.textContent = d.description;
-  el.append(h,p);
+
+  const button = document.createElement('button');
+  button.textContent = '▶ Play Episode';
+
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.width = 300;
+  video.style.display = 'none';
+  video.style.maxWidth = '100%';
+  video.src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+
+  button.addEventListener('click', () => {
+    video.style.display = 'block';
+    video.play();
+  });
+
+  el.append(h, p, button, video);
   list.append(el);
 });
+
 </script></body></html>
