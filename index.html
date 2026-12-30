@@ -16,7 +16,28 @@ input{padding:12px;border-radius:9px;border:1px solid #444;background:#1d1d25;co
 </style></head>
 <body><header><div class="logo">MiniDrama</div><span class="muted">Original short stories</span></header>
 <main><section class="hero"><h1>Stories worth staying for.</h1><p class="muted">Your independent home for short drama series.</p><p class="muted">This is your starter app. Add original or properly licensed dramas through the backend admin API.</p></section>
-<h2>Drama library</h2><div id="list"><p class="muted">Loading dramas…</p></div>
+<h2>Drama library</h2>
+
+<div id="list">
+  <div class="card">
+    <h3>The Lost Crown</h3>
+    <p>A young explorer discovers a mysterious kingdom.</p>
+    <button onclick="playDemo()">Play episode</button>
+  </div>
+</div>
+
+<div id="player" style="display:none; margin-top:20px;">
+  <h3>Demo episode</h3>
+  <video controls width="100%">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+function playDemo() {
+  document.getElementById("player").style.display = "block";
+}
+</script>
 </main><script>
 fetch('/api/dramas').then(r=>r.json()).then(items=>{
  const list=document.getElementById('list');
