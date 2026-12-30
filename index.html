@@ -1,143 +1,100 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101014"><title>MiniDrama</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>MiniDrama — Stories in Every Moment</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101014;color:#f7f7fb;font:16px system-ui,sans-serif}
-header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292933}
-.logo{font-weight:800;font-size:24px;color:#ff526b}main{max-width:980px;margin:auto;padding:28px 5%}
-.hero{padding:32px 24px;border-radius:20px;background:linear-gradient(135deg,#322039,#171722)}
-h1{margin:0 0 10px}.muted{color:#b8b8c6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{border:0;border-radius:10px;padding:12px 16px;background:#ff526b;color:white;font-weight:700}
-input{padding:12px;border-radius:9px;border:1px solid #444;background:#1d1d25;color:white;max-width:100%}
-#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
-.card{background:#1c1c25;border:1px solid #30303a;padding:18px;border-radius:14px}.card h3{margin-top:0}
-</style></head>
-<body><header><div class="logo">MiniDrama</div><span class="muted">Original short stories</span></header>
-<main><section class="hero"><h1>Stories worth staying for.</h1><p class="muted">Your independent home for short drama series.</p><p class="muted">This is your starter app. Add original or properly licensed dramas through the backend admin API.</p></section>
-<h2>Drama library</h2>
+:root{--bg:#090b12;--panel:#121622;--panel2:#191f2d;--text:#f6f7fb;--muted:#a4adbf;--accent:#ff4d73;--accent2:#ff8b5e;--line:#293044}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;background:rgba(9,11,18,.92);backdrop-filter:blur(14px);z-index:5}.brand{font-weight:900;letter-spacing:-1px;font-size:23px}.brand span{color:var(--accent)}.nav{display:flex;gap:22px}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.nav a:hover{color:white}.top-actions{display:flex;align-items:center;gap:10px}.search{width:min(28vw,230px);border:1px solid var(--line);background:var(--panel);border-radius:22px;color:white;padding:10px 14px;outline:none}.search:focus{border-color:var(--accent)}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:800}.wrap{max-width:1200px;margin:auto;padding:0 5vw}.hero{min-height:410px;margin:28px auto 34px;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:end;background:linear-gradient(90deg,rgba(7,9,16,.97) 0%,rgba(7,9,16,.78) 48%,rgba(7,9,16,.08) 100%),linear-gradient(0deg,rgba(7,9,16,.8),transparent 55%),radial-gradient(circle at 75% 35%,#8d3459 0,#45223f 27%,#18233c 58%,#111522 78%);padding:clamp(24px,5vw,58px)}.hero:after{content:"✦";position:absolute;right:13%;top:13%;font-size:clamp(110px,23vw,250px);color:rgba(255,255,255,.12);text-shadow:0 0 70px rgba(255,77,115,.45)}.hero-content{position:relative;z-index:1;max-width:520px}.eyebrow{color:#ff9caf;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero p{color:#d0d4df;line-height:1.6;max-width:440px}.meta{color:#c0c6d4;font-size:13px;margin:14px 0 20px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:24px;padding:12px 20px;font-weight:800}.primary{background:linear-gradient(100deg,var(--accent),var(--accent2));color:white}.secondary{background:rgba(255,255,255,.13);color:white;border:1px solid rgba(255,255,255,.2)}.section{margin:36px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section h2{font-size:21px;margin:0;letter-spacing:-.4px}.hint{font-size:12px;color:var(--muted)}.chips{display:flex;gap:9px;overflow:auto;padding:2px 0 8px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:8px 15px;background:var(--panel);color:var(--muted)}.chip.active,.chip:hover{background:#35202c;border-color:#8b344c;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{min-width:0;background:var(--panel);border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#754052}.poster{height:190px;display:flex;align-items:end;padding:15px;position:relative;overflow:hidden;background:var(--poster)}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.68),transparent 75%)}.poster .symbol{position:absolute;right:17px;top:13px;font-size:68px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}.poster strong{position:relative;font-size:18px;line-height:1.1;text-shadow:0 2px 8px #000}.card-body{padding:13px}.card-title{font-weight:800;font-size:14px}.card-desc{font-size:12px;color:var(--muted);line-height:1.45;margin:6px 0 12px;min-height:34px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:10px;color:#ffb1c0;background:#3a202c;padding:5px 8px;border-radius:12px}.small-btn{border:0;background:transparent;color:#ff8199;font-weight:800;font-size:12px;padding:7px 0}.empty{display:none;color:var(--muted);padding:28px;text-align:center;background:var(--panel);border-radius:14px}.continue-card{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:14px;padding:13px}.continue-art{width:78px;height:78px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4b2453,#dd526e);font-size:32px}.continue-info{flex:1}.continue-info strong{display:block}.continue-info small{color:var(--muted)}.progress{height:4px;background:#303749;border-radius:5px;margin-top:10px;overflow:hidden}.progress span{display:block;width:36%;height:100%;background:var(--accent)}footer{border-top:1px solid var(--line);padding:25px 5vw;color:var(--muted);font-size:12px;text-align:center;margin-top:45px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(720px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-height:90vh;overflow-y:auto}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:16px 19px}.close{border:0;background:#252b3b;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}.video-wrap{background:#000}.video-wrap video{width:100%;max-height:390px;display:block}.dialog-info{padding:18px}.dialog-info p{color:var(--muted);line-height:1.5}.episodes{display:grid;gap:8px;margin-top:14px}.episode{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1b2130;border:1px solid transparent;border-radius:10px;padding:12px;text-align:left;color:white}.episode:hover{border-color:var(--accent)}.episode small{color:var(--muted)}.notice{font-size:11px;color:#929bad;margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:170px}.nav{gap:12px}}
+@media(max-width:620px){.topbar{padding:0 4vw;height:60px}.nav{display:none}.search{width:42vw;padding:9px 12px}.wrap{padding:0 4vw}.hero{min-height:360px;margin-top:18px;border-radius:18px;background:linear-gradient(90deg,rgba(7,9,16,.95),rgba(7,9,16,.54)),radial-gradient(circle at 80% 25%,#8d3459,#20233b 70%);}.hero:after{right:5%;top:12%;font-size:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:155px}.section{margin:29px 0}.section h2{font-size:19px}.card-body{padding:11px}.card-desc{min-height:50px}.hero h1{font-size:42px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr 1fr}.poster{height:135px}.brand{font-size:20px}.search{width:38vw}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Mini<span>Drama</span></div>
+  <nav class="nav"><a href="#home">Home</a><a href="#browse">Explore</a><a href="#continue">My List</a></nav>
+  <div class="top-actions"><input id="search" class="search" type="search" placeholder="Search dramas..." aria-label="Search dramas"><div class="avatar" title="Guest profile">M</div></div>
+</header>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">MiniDrama Original Collection</div>
+      <h1>Big stories.<br>Short moments.</h1>
+      <p>Discover fictional mini-series filled with mystery, friendship and unexpected twists. Your next story starts here.</p>
+      <div class="meta">Drama&nbsp; • &nbsp;Mystery&nbsp; • &nbsp;Romance&nbsp; • &nbsp;Demo collection</div>
+      <div class="actions"><button class="btn primary" onclick="openDrama('lost-crown')">▶ Explore featured</button><button class="btn secondary" onclick="document.getElementById('browse').scrollIntoView()">Browse dramas</button></div>
+    </div>
+  </section>
 
-<div id="list">
-  <div class="card">
-    <h3>The Lost Crown</h3>
-    <p>A young explorer discovers a mysterious kingdom.</p>
-    <button onclick="playDemo()">Play episode</button>
-  </div>
+  <section class="section" id="continue">
+    <div class="section-head"><h2>Continue watching</h2><span class="hint">Your demo activity on this device</span></div>
+    <div class="continue-card"><div class="continue-art">🎬</div><div class="continue-info"><strong id="continue-title">The Lost Crown</strong><small id="continue-sub">Episode 1 · Demo preview</small><div class="progress"><span id="progress-fill"></span></div></div><button class="small-btn" onclick="openDrama(lastDrama)">Continue →</button></div>
+  </section>
+
+  <section class="section" id="browse">
+    <div class="section-head"><h2>Explore dramas</h2><span class="hint" id="count">3 stories</span></div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-category="All">All</button><button class="chip" data-category="Mystery">Mystery</button><button class="chip" data-category="Romance">Romance</button><button class="chip" data-category="Drama">Drama</button>
+    </div>
+    <div class="grid" id="drama-grid"></div>
+    <div class="empty" id="empty">No dramas match your search. Try another title or category.</div>
+  </section>
+</main>
+<footer>© 2026 MiniDrama · Independent demo project · Sample stories and preview media only.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="dialog">
+  <div class="dialog-head"><strong id="modal-title">Drama title</strong><button class="close" onclick="closeModal()" aria-label="Close">×</button></div>
+  <div class="video-wrap"><video id="player" controls playsinline preload="metadata" poster="">Your browser does not support video playback.</video></div>
+  <div class="dialog-info"><div class="eyebrow" id="modal-category">MINIDRAMA DEMO</div><p id="modal-description"></p><strong>Episodes</strong><div class="episodes" id="episode-list"></div><div class="notice">This is a demonstration player. The same public sample clip is used for each episode; replace it only with video you own or are licensed to stream.</div></div>
+ </div>
 </div>
-
-<div id="player" style="display:none; margin-top:20px;">
-  <h3>Demo episode</h3>
-  <video controls width="100%">
-    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-  </video>
-</div>
-
 <script>
-function playDemo() {
-  document.getElementById("player").style.display = "block";
-}
-</script>
-</main><script>
-
-
-
-const dramas = [
-  {
-    title: "The Lost Crown",
-    description: "A young explorer discovers a mysterious kingdom.",
-    episodes: [
-      {title:"The Discovery", desc:"A mysterious map changes everything.", art:"🗺️"},
-      {title:"Hidden Secrets", desc:"An unexpected secret is revealed.", art:"🏰"},
-      {title:"The Crown", desc:"The final mystery unfolds.", art:"👑"}
-    ]
-  },
-  {
-    title: "Secret of the Heart",
-    description: "Two friends uncover an unexpected secret.",
-    episodes: [
-      {title:"The Meeting", desc:"Two strangers meet.", art:"🌸"},
-      {title:"The Secret", desc:"A surprising truth comes out.", art:"💌"},
-      {title:"A New Beginning", desc:"Everything starts to change.", art:"✨"}
-    ]
-  },
-  {
-    title: "The Final Promise",
-    description: "A family faces a life-changing decision.",
-    episodes: [
-      {title:"The Promise", desc:"A promise changes a family.", art:"🤝"},
-      {title:"The Challenge", desc:"A difficult choice lies ahead.", art:"🌧️"},
-      {title:"The Future", desc:"A new chapter begins.", art:"🌅"}
-    ]
-  }
+const sampleVideo="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+const dramas=[
+{id:"lost-crown",title:"The Lost Crown",category:"Mystery",symbol:"👑",poster:"linear-gradient(145deg,#24234b,#a33c65 60%,#f08b75)",description:"A forgotten letter sends a young archivist on a search for the truth behind an old royal mystery.",episodes:["The Hidden Letter","A Room of Secrets","The Last Clue"]},
+{id:"secret-heart",title:"Secret of the Heart",category:"Romance",symbol:"💌",poster:"linear-gradient(145deg,#51284d,#d65d83 58%,#f2a27f)",description:"Two classmates discover that a small act of kindness can change an entire year.",episodes:["An Unexpected Note","Across the Hall","A Promise Kept"]},
+{id:"final-promise",title:"The Final Promise",category:"Drama",symbol:"🌅",poster:"linear-gradient(145deg,#183b4b,#317c83 55%,#e0a16b)",description:"Old friends reunite to finish a project they once believed was impossible.",episodes:["The Reunion","One More Chance","A New Beginning"]}
 ];
-
-const list = document.getElementById('list');
-list.innerHTML = '';
-
-dramas.forEach(d => {
-  const el = document.createElement('article');
-  el.className = 'card';
-
-  const h = document.createElement('h3');
-  h.textContent = d.title;
-
-  const p = document.createElement('p');
-  p.className = 'muted';
-  p.textContent = d.description;
-
-  const episodeList = document.createElement('div');
-
-  d.episodes.forEach((ep, index) => {
-    const item = document.createElement('div');
-    item.style.margin = '15px 0';
-    item.style.padding = '12px';
-    item.style.borderRadius = '12px';
-    item.style.background = '#202020';
-
-    const thumb = document.createElement('div');
-    thumb.textContent = ep.art;
-    thumb.style.fontSize = '48px';
-    thumb.style.textAlign = 'center';
-    thumb.style.padding = '22px';
-    thumb.style.background = 'linear-gradient(135deg,#38205c,#b34b75)';
-    thumb.style.borderRadius = '10px';
-
-    const title = document.createElement('h4');
-    title.textContent = 'Episode ' + (index + 1) + ': ' + ep.title;
-
-    const desc = document.createElement('p');
-    desc.textContent = ep.desc;
-    desc.className = 'muted';
-
-    const button = document.createElement('button');
-    button.textContent = '▶ Play Episode';
-
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.style.display = 'none';
-    video.style.maxWidth = '100%';
-    video.width = 300;
-    video.src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
-    button.addEventListener('click', () => {
-      document.querySelectorAll('#list video').forEach(v => {
-        v.pause();
-        v.style.display = 'none';
-      });
-
-      video.style.display = 'block';
-      video.play();
-    });
-
-    item.append(thumb, title, desc, button, video);
-    episodeList.append(item);
-  });
-
-  el.append(h, p, episodeList);
-  list.append(el);
-});
-
-
-</script></body></html>
+let activeCategory="All",lastDrama="lost-crown",currentEpisode=0;
+const grid=document.getElementById("drama-grid"),search=document.getElementById("search");
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const items=dramas.filter(d=>(activeCategory==="All"||d.category===activeCategory)&&(`${d.title} ${d.category} ${d.description}`).toLowerCase().includes(term));
+ grid.innerHTML=items.map(d=>`<article class="card"><div class="poster" style="--poster:${d.poster}"><span class="symbol">${d.symbol}</span><strong>${d.title}</strong></div><div class="card-body"><div class="card-title">${d.title}</div><div class="card-desc">${d.description}</div><div class="card-bottom"><span class="tag">${d.category}</span><button class="small-btn" onclick="openDrama('${d.id}')">View episodes →</button></div></div></article>`).join("");
+ document.getElementById("count").textContent=`${items.length} ${items.length===1?"story":"stories"}`;
+ document.getElementById("empty").style.display=items.length?"none":"block";
+}
+function openDrama(id){
+ const d=dramas.find(x=>x.id===id)||dramas[0];lastDrama=d.id;
+ document.getElementById("modal-title").textContent=d.title;
+ document.getElementById("modal-category").textContent=d.category+" · DEMO SERIES";
+ document.getElementById("modal-description").textContent=d.description;
+ document.getElementById("episode-list").innerHTML=d.episodes.map((ep,i)=>`<button class="episode" onclick="playEpisode('${d.id}',${i})"><span><strong>Episode ${i+1}</strong><br><small>${ep}</small></span><span>▶</span></button>`).join("");
+ document.getElementById("modal").classList.add("show");
+ playEpisode(d.id,Math.min(currentEpisode,d.episodes.length-1),false);
+}
+function playEpisode(id,index,autoplay=true){
+ const d=dramas.find(x=>x.id===id)||dramas[0];lastDrama=d.id;currentEpisode=index;
+ const p=document.getElementById("player");p.src=sampleVideo;p.load();
+ document.getElementById("modal-title").textContent=d.title+" — Episode "+(index+1);
+ document.getElementById("continue-title").textContent=d.title;
+ document.getElementById("continue-sub").textContent=`Episode ${index+1} · ${d.episodes[index]} · Demo preview`;
+ document.getElementById("progress-fill").style.width=`${(index+1)/d.episodes.length*100}%`;
+ try{localStorage.setItem("minidrama-last",JSON.stringify({id,lastEpisode:index}))}catch(e){}
+ if(autoplay){p.play().catch(()=>{});}
+}
+function closeModal(){const m=document.getElementById("modal");m.classList.remove("show");document.getElementById("player").pause()}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+search.addEventListener("input",render);
+document.getElementById("chips").addEventListener("click",e=>{if(!e.target.matches(".chip"))return;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));e.target.classList.add("active");activeCategory=e.target.dataset.category;render()});
+try{const saved=JSON.parse(localStorage.getItem("minidrama-last")||"null");if(saved&&dramas.some(d=>d.id===saved.id)){lastDrama=saved.id;currentEpisode=saved.lastEpisode||0;const d=dramas.find(x=>x.id===lastDrama);document.getElementById("continue-title").textContent=d.title;document.getElementById("continue-sub").textContent=`Episode ${currentEpisode+1} · ${d.episodes[currentEpisode]} · Demo preview`;document.getElementById("progress-fill").style.width=`${(currentEpisode+1)/d.episodes.length*100}%`}}catch(e){}
+render();
+</script>
+</body>
+</html>
