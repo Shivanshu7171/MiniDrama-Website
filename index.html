@@ -41,21 +41,34 @@ function playDemo() {
 </main><script>
 
 
+
 const dramas = [
   {
     title: "The Lost Crown",
     description: "A young explorer discovers a mysterious kingdom.",
-    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+    episodes: [
+      {title:"The Discovery", desc:"A mysterious map changes everything.", art:"🗺️"},
+      {title:"Hidden Secrets", desc:"An unexpected secret is revealed.", art:"🏰"},
+      {title:"The Crown", desc:"The final mystery unfolds.", art:"👑"}
+    ]
   },
   {
     title: "Secret of the Heart",
     description: "Two friends uncover an unexpected secret.",
-    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+    episodes: [
+      {title:"The Meeting", desc:"Two strangers meet.", art:"🌸"},
+      {title:"The Secret", desc:"A surprising truth comes out.", art:"💌"},
+      {title:"A New Beginning", desc:"Everything starts to change.", art:"✨"}
+    ]
   },
   {
     title: "The Final Promise",
     description: "A family faces a life-changing decision.",
-    episodes: ["Episode 1", "Episode 2", "Episode 3"]
+    episodes: [
+      {title:"The Promise", desc:"A promise changes a family.", art:"🤝"},
+      {title:"The Challenge", desc:"A difficult choice lies ahead.", art:"🌧️"},
+      {title:"The Future", desc:"A new chapter begins.", art:"🌅"}
+    ]
   }
 ];
 
@@ -75,10 +88,30 @@ dramas.forEach(d => {
 
   const episodeList = document.createElement('div');
 
-  d.episodes.forEach((episode, index) => {
+  d.episodes.forEach((ep, index) => {
+    const item = document.createElement('div');
+    item.style.margin = '15px 0';
+    item.style.padding = '12px';
+    item.style.borderRadius = '12px';
+    item.style.background = '#202020';
+
+    const thumb = document.createElement('div');
+    thumb.textContent = ep.art;
+    thumb.style.fontSize = '48px';
+    thumb.style.textAlign = 'center';
+    thumb.style.padding = '22px';
+    thumb.style.background = 'linear-gradient(135deg,#38205c,#b34b75)';
+    thumb.style.borderRadius = '10px';
+
+    const title = document.createElement('h4');
+    title.textContent = 'Episode ' + (index + 1) + ': ' + ep.title;
+
+    const desc = document.createElement('p');
+    desc.textContent = ep.desc;
+    desc.className = 'muted';
+
     const button = document.createElement('button');
-    button.textContent = '▶ ' + episode;
-    button.style.margin = '5px';
+    button.textContent = '▶ Play Episode';
 
     const video = document.createElement('video');
     video.controls = true;
@@ -98,7 +131,8 @@ dramas.forEach(d => {
       video.play();
     });
 
-    episodeList.append(button, video);
+    item.append(thumb, title, desc, button, video);
+    episodeList.append(item);
   });
 
   el.append(h, p, episodeList);
