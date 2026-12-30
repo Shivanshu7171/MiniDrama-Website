@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014"><title>MiniDrama</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101014;color:#f7f7fb;font:16px system-ui,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292933}
+.logo{font-weight:800;font-size:24px;color:#ff526b}main{max-width:980px;margin:auto;padding:28px 5%}
+.hero{padding:32px 24px;border-radius:20px;background:linear-gradient(135deg,#322039,#171722)}
+h1{margin:0 0 10px}.muted{color:#b8b8c6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:12px 16px;background:#ff526b;color:white;font-weight:700}
+input{padding:12px;border-radius:9px;border:1px solid #444;background:#1d1d25;color:white;max-width:100%}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.card{background:#1c1c25;border:1px solid #30303a;padding:18px;border-radius:14px}.card h3{margin-top:0}
+</style></head>
+<body><header><div class="logo">MiniDrama</div><span class="muted">Original short stories</span></header>
+<main><section class="hero"><h1>Stories worth staying for.</h1><p class="muted">Your independent home for short drama series.</p><p class="muted">This is your starter app. Add original or properly licensed dramas through the backend admin API.</p></section>
+<h2>Drama library</h2><div id="list"><p class="muted">Loading dramas…</p></div>
+</main><script>
+fetch('/api/dramas').then(r=>r.json()).then(items=>{
+ const list=document.getElementById('list');
+ list.innerHTML=items.length?'':'<p class="muted">Your library is empty. Add your first original drama when the backend is configured.</p>';
+ items.forEach(d=>{const el=document.createElement('article');el.className='card';const h=document.createElement('h3');h.textContent=d.title;const p=document.createElement('p');p.className='muted';p.textContent=d.description||d.genre;el.append(h,p);list.append(el)});
+}).catch(()=>document.getElementById('list').textContent='Could not connect to the MiniDrama server.');
+</script></body></html>
